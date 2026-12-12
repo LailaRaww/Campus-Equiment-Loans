@@ -1,6 +1,10 @@
 // Depot Staff equipment management page
 
 import { getDB } from "@/lib/db";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { redirect } from "next/navigation";
+
 import type {
     Equipment,
     LoanRequestDetails
@@ -11,6 +15,18 @@ import DepotDashboard from "@/components/DepotDashboard";
 export const dynamic = "force-dynamic";
 
 export default async function DepotPage() {
+
+    // Check if the staff member is logged in
+    const session = await getServerSession(authOptions);
+
+    if (!session) {
+        redirect("/login");
+    }
+
+    // Only Depot Staff can manage pickups and returns
+    if (session.user.role !== "Depot") {
+        redirect("/staff");
+    }
 
     const db = await getDB();
 

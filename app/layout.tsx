@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import NavBar from "./NavBar";
 import styles from "./layout.module.css";
 import "./globals.css";
+import AuthProvider from "@/components/AuthProvider";
 
 export const metadata: Metadata = {
     title: "Campus AV & Equipment Loans",
@@ -22,8 +23,9 @@ export default function RootLayout({
                     <p>Equipment borrowing made simple.</p>
                 </header>
 
-                <NavBar />
-
+                <AuthProvider>
+                    <NavBar />
+                </AuthProvider>
                 <main className={styles.main}>
                     {children}
                 </main>

@@ -3,11 +3,23 @@
 import { getDB } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import type { ReviewResult } from "@/types/loan";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 
 // Approves a pending request if the equipment is available
 export async function approveRequest(
     id: number
 ): Promise<ReviewResult> {
+
+    // Only Coordinators can approve or deny requests
+    const session = await getServerSession(authOptions);
+
+    if (!session || session.user.role !== "Coordinator") {
+        return {
+            success: false,
+            errors: ["You are not authorized to perform this action."]
+        };
+    }
 
     if (!Number.isInteger(id) || id <= 0) {
         return {
@@ -101,6 +113,16 @@ export async function denyRequest(
     id: number,
     reason: string
 ): Promise<ReviewResult> {
+
+    // Only Coordinators can approve or deny requests
+    const session = await getServerSession(authOptions);
+
+    if (!session || session.user.role !== "Coordinator") {
+        return {
+            success: false,
+            errors: ["You are not authorized to perform this action."]
+        };
+    }
 
     if (!Number.isInteger(id) || id <= 0) {
         return {

@@ -16,3 +16,18 @@
     text-decoration: underline;
     color: #f0a500;
 }
+
+.logoutButton {
+    background: none;
+    border: none;
+    color: white;
+    font-size: inherit;
+    font-weight: bold;
+    font-family: inherit;
+    padding: 0;
+    cursor: pointer;
+}
+
+.logoutButton:hover {
+    text-decoration: underline;
+}

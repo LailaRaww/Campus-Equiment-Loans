@@ -4,11 +4,23 @@ import { getDB } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import type { ReviewResult } from "@/types/loan";
 import { getTodayDate } from "@/lib/formatDate";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 
 // Records the pickup of approved equipment
 export async function recordPickup(
     id: number
 ): Promise<ReviewResult> {
+
+    // Only Depot Staff can manage equipment pickups and returns
+    const session = await getServerSession(authOptions);
+
+    if (!session || session.user.role !== "Depot") {
+        return {
+            success: false,
+            errors: ["You are not authorized to perform this action."]
+        };
+    }
 
     if (!Number.isInteger(id) || id <= 0) {
         return {
@@ -116,6 +128,16 @@ export async function recordReturn(
     id: number,
     notes: string
 ): Promise<ReviewResult> {
+
+    // Only Depot Staff can manage equipment pickups and returns
+    const session = await getServerSession(authOptions);
+
+    if (!session || session.user.role !== "Depot") {
+        return {
+            success: false,
+            errors: ["You are not authorized to perform this action."]
+        };
+    }
 
     if (!Number.isInteger(id) || id <= 0) {
         return {

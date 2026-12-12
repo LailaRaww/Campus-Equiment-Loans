@@ -1,6 +1,10 @@
 // Coordinator equipment loan management page
 
 import { getDB } from "@/lib/db";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { redirect } from "next/navigation";
+
 import type {
     Equipment,
     LoanRequestDetails
@@ -12,6 +16,18 @@ import CoordinatorDashboard
 export const dynamic = "force-dynamic";
 
 export default async function CoordinatorPage() {
+
+    // Check if the staff member is logged in
+    const session = await getServerSession(authOptions);
+
+    if (!session) {
+        redirect("/login");
+    }
+
+    // Only Coordinators can review loan requests
+    if (session.user.role !== "Coordinator") {
+        redirect("/staff");
+    }
 
     const db = await getDB();
 
