@@ -30,3 +30,13 @@ export interface LoanRequest{
     notes: string | null;
 }
 
+// Information entered by the requester
+export interface LoanRequestInput {
+    equipment_id: number;
+    requestedBy: string;
+    department: string;
+    purpose: string;
+    neededFrom: string;
+    neededUntil: string;
+}
+
