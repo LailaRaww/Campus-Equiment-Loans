@@ -5,6 +5,7 @@ import { getDB } from "@/lib/db";
 import type { LoanRequest } from "@/types/loan";
 import StatusBadge from "@/components/StatusBadge";
 import styles from "../page.module.css";
+import { formatDateTime } from "@/lib/formatDate";
 
 interface StatusPageProps {
     params: Promise<{
@@ -111,7 +112,7 @@ export default async function RequestStatusPage({
 
                 <p>
                     <strong>Request Date:</strong>
-                    {" "}{request.request_date}
+                    {" "}{formatDateTime(request.request_date)}
                 </p>
 
                 <p>
@@ -150,14 +151,14 @@ export default async function RequestStatusPage({
                 {request.pickedUpAt && (
                     <p>
                         <strong>Picked Up At:</strong>
-                        {" "}{request.pickedUpAt}
+                        {" "}{formatDateTime(request.pickedUpAt)}
                     </p>
                 )}
 
                 {request.returnedAt && (
                     <p>
                         <strong>Returned At:</strong>
-                        {" "}{request.returnedAt}
+                        {" "}{formatDateTime(request.returnedAt)}
                     </p>
                 )}
 

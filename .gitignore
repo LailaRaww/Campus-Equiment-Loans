@@ -45,3 +45,6 @@ equipment_loans.db
 equipment_loans.db-journal
 equipment_loans.db-wal
 equipment_loans.db-shm
+
+# Local testing script
+testOverdue.js

@@ -1,0 +1,211 @@
+.summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 24px 0;
+}
+
+.summaryCard {
+    background-color: white;
+    border-top: 4px solid #771d38;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.summaryCard p {
+    margin: 0;
+    color: #555;
+}
+
+.summaryCard h3 {
+    margin: 10px 0 0;
+    font-size: 28px;
+    color: #771d38;
+}
+
+.summaryCard .overdueCount {
+    color: #b91c1c;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 18px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.filters label,
+.returnForm label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.filters select {
+    min-width: 180px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+    color: #222;
+}
+
+.tableContainer {
+    overflow-x: auto;
+    border-radius: 8px;
+    background-color: white;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.table th {
+    background-color: #771d38;
+    color: white;
+    text-align: left;
+    padding: 15px;
+}
+
+.table td {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+    vertical-align: top;
+}
+
+.table td p {
+    font-size: 13px;
+    color: #555;
+    margin: 8px 0;
+}
+
+.table tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.table td .overdue {
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+.pickupButton,
+.returnButton,
+.cancelButton {
+    border: none;
+    border-radius: 5px;
+    padding: 10px 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pickupButton {
+    background-color: #166534;
+    color: white;
+}
+
+.returnButton {
+    background-color: #771d38;
+    color: white;
+}
+
+.cancelButton {
+    background-color: #e0e0e0;
+    color: #222;
+}
+
+.pickupButton:hover,
+.returnButton:hover,
+.cancelButton:hover {
+    opacity: 0.85;
+}
+
+.handling button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.handling {
+    min-width: 145px;
+}
+
+.returnForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.returnForm textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    min-height: 80px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+.error {
+    background-color: #fce8e8;
+    border-left: 4px solid #b91c1c;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+
+.error p {
+    color: #991b1b !important;
+}
+
+.completed {
+    color: #555;
+    font-size: 13px;
+}
+
+.empty {
+    background-color: white;
+    padding: 24px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filters select {
+        width: 100%;
+    }
+}
+
+/* Pickup date restrictions */
+.pickupNotice {
+    color: #856404;
+    background-color: #fff3cd;
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.pickupButton:disabled {
+    background-color: #cccccc;
+    color: #666666;
+    cursor: not-allowed;
+}
