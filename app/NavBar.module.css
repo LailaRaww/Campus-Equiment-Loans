@@ -1,0 +1,18 @@
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    background-color: #481425;
+    padding: 16px 5%;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+    color: #f0a500;
+}

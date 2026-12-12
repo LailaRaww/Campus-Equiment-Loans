@@ -1,0 +1,27 @@
+.header {
+    background-color: #791e38;
+    color: white;
+    padding: 30px 5%;
+}
+
+.header h1 {
+    margin: 10px 0;
+}
+
+.header p {
+    margin: 5px 0;
+}
+
+.main {
+    flex: 1;
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.footer {
+    background-color: #481425;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
