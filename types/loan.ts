@@ -40,3 +40,13 @@ export interface LoanRequestInput {
     neededUntil: string;
 }
 
+// Loan request with the associated equipment name
+export interface LoanRequestDetails extends LoanRequest {
+    equipmentName: string;
+}
+
+// Result returned after reviewing a request
+export interface ReviewResult {
+    success: boolean;
+    errors: string[];
+}
