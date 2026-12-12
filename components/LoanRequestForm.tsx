@@ -1,5 +1,6 @@
 'use client';
 
+import Link from "next/link";
 import { useState } from "react";
 import type { FormEvent } from "react";
 import type {
@@ -125,6 +126,12 @@ export default function LoanRequestForm({
                         Please save this number to track
                         the status of your request.
                     </p>
+
+                    <Link href={`/status/${trackingNumber}`}
+                        className={styles.trackButton}
+                    >
+                        Track Your Request
+                    </Link>
                 </div>
             )}
 

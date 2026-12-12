@@ -87,3 +87,17 @@
     border-radius: 5px;
     overflow-wrap: anywhere;
 }
+
+.trackButton {
+    display: inline-block;
+    background-color: #791e38;
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.trackButton:hover {
+    background-color: #481425;
+}
