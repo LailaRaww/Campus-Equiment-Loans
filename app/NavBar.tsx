@@ -8,7 +8,7 @@ export default function NavBar() {
         <nav className={styles.navbar}>
             <Link href="/">Home</Link>
             <Link href="/equipment">Equipment</Link>
-            <Link href="/requests">Requests Equipment</Link>
+            <Link href="/request">Requests Equipment</Link>
             <Link href="/status">Track Requests</Link>
             <Link href="/login">Staff Login</Link>
         </nav>

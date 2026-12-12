@@ -12,7 +12,7 @@ export default function Home() {
         <p> 
             Browse available campus equipment, submit
             a loan request and track the status of
-            your request online..
+            your request online.
         </p>
 
         <Link href="/equipment" className={styles.button}>
