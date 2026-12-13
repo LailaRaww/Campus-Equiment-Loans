@@ -86,3 +86,73 @@
     padding: 15px;
     border-radius: 5px;
 }
+
+/* Request date changes and extensions */
+.amendmentSection {
+    background-color: white;
+    border-top: 4px solid #781d39;
+    border-radius: 8px;
+    padding: 25px;
+    margin: 20px 0;
+}
+
+.amendmentSection h3 {
+    color: #781d39;
+    margin-top: 0;
+}
+
+.amendmentSection p {
+    line-height: 1.5;
+}
+
+.amendmentForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.amendmentForm label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.amendmentForm input,
+.amendmentForm textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font: inherit;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.amendmentForm input:disabled {
+    background-color: #eee;
+    cursor: not-allowed;
+}
+
+.amendmentButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.cancelButton {
+    background-color: #ddd;
+    color: #333;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.successMessage {
+    background-color: #d4edda;
+    color: #155724;
+    border-left: 4px solid #198754;
+    padding: 12px;
+    border-radius: 4px;
+}

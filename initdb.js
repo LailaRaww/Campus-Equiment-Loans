@@ -50,6 +50,33 @@ async function initdb() {
         )
     `);
 
+    // Create the RequestAmendments table
+    await db.exec(`
+        CREATE TABLE IF NOT EXISTS RequestAmendments (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            request_id INTEGER NOT NULL,
+            requestedFrom TEXT NOT NULL,
+            requestedUntil TEXT NOT NULL,
+            reason TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'Pending'
+                CHECK (status IN (
+                    'Pending', 'Approved', 'Denied'
+                )),
+            request_date TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            reviewedAt TEXT,
+            denialReason TEXT,
+            FOREIGN KEY (request_id)
+                REFERENCES LoanRequests(id)
+        )
+    `);
+
+    // Only allow one pending amendment per loan request
+    await db.exec(`
+        CREATE UNIQUE INDEX IF NOT EXISTS pending_amendment
+        ON RequestAmendments(request_id)
+        WHERE status = 'Pending'
+    `);
+
     // Create the Users table
     await db.exec(`
         CREATE TABLE IF NOT EXISTS Users (

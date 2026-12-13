@@ -7,7 +7,8 @@ import { redirect } from "next/navigation";
 
 import type {
     Equipment,
-    LoanRequestDetails
+    LoanRequestDetails,
+    AmendmentDetails
 } from "@/types/loan";
 
 import CoordinatorDashboard
@@ -31,6 +32,7 @@ export default async function CoordinatorPage() {
 
     const db = await getDB();
 
+    let amendments: AmendmentDetails[];
     let requests: LoanRequestDetails[];
     let equipment: Equipment[];
 
@@ -55,6 +57,22 @@ export default async function CoordinatorPage() {
             ORDER BY name
         `);
 
+        // Retrieve date changes awaiting Coordinator review
+        amendments = await db.all(`
+            SELECT RequestAmendments.*,
+                Equipment.name AS equipmentName,
+                LoanRequests.requestedBy,
+                LoanRequests.neededFrom,
+                LoanRequests.neededUntil
+            FROM RequestAmendments
+            INNER JOIN LoanRequests
+                ON RequestAmendments.request_id = LoanRequests.id
+            INNER JOIN Equipment
+                ON LoanRequests.equipment_id = Equipment.id
+            WHERE RequestAmendments.status = 'Pending'
+            ORDER BY RequestAmendments.request_date DESC
+        `);
+
     } finally {
         await db.close();
     }
@@ -71,6 +89,7 @@ export default async function CoordinatorPage() {
             <CoordinatorDashboard
                 requests={requests}
                 equipment={equipment}
+                amendments={amendments}
             />
         </div>
     );

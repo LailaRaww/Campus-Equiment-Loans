@@ -50,3 +50,32 @@ export interface ReviewResult {
     success: boolean;
     errors: string[];
 }
+
+// Information submitted when requesting a date change
+export interface AmendmentInput {
+    trackingNumber: string;
+    requestedFrom: string;
+    requestedUntil: string;
+    reason: string;
+}
+
+// Represents a requested change to an existing loan
+export interface RequestAmendment {
+    id: number;
+    request_id: number;
+    requestedFrom: string;
+    requestedUntil: string;
+    reason: string;
+    status: "Pending" | "Approved" | "Denied";
+    request_date: string;
+    reviewedAt: string | null;
+    denialReason: string | null;
+}
+
+// Additional information needed by the Coordinator
+export interface AmendmentDetails extends RequestAmendment {
+    equipmentName: string;
+    requestedBy: string;
+    neededFrom: string;
+    neededUntil: string;
+}

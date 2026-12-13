@@ -1,4 +1,5 @@
 import type { LoanRequestInput } from "@/types/loan";
+import type { AmendmentInput, LoanRequest } from "@/types/loan";
 
 // Checks that a date is valid and uses YYYY-MM-DD
 function validDate(value: string): boolean {
@@ -62,6 +63,79 @@ export function validateRequest(
         errors.push(
             "The end date cannot be before the start date."
         );
+    }
+
+    return errors;
+}
+
+// Validate requested date changes and extensions
+export function validateAmendment(
+    amendment: AmendmentInput,
+    request: LoanRequest
+): string[] {
+
+    const errors: string[] = [];
+
+    const today = new Date().toLocaleDateString(
+        "en-CA",
+        { timeZone: "America/Toronto" }
+    );
+
+    // Only active requests can be modified
+    if (request.status !== "Pending" &&
+        request.status !== "Approved" &&
+        request.status !== "Picked Up") {
+
+        errors.push("This request can no longer be modified.");
+    }
+
+    // Validate the requested dates
+    if (!validDate(amendment.requestedFrom)) {
+        errors.push("Please select a valid start date.");
+    }
+
+    if (!validDate(amendment.requestedUntil)) {
+        errors.push("Please select a valid return date.");
+    }
+
+    if (amendment.requestedUntil < amendment.requestedFrom) {
+        errors.push("The return date cannot be before the start date.");
+    }
+
+    if (amendment.requestedUntil < today) {
+        errors.push("The return date cannot be in the past.");
+    }
+
+    // Validate changes before equipment pickup
+    if (request.status !== "Picked Up") {
+
+        if (amendment.requestedFrom < today) {
+            errors.push("The start date cannot be in the past.");
+        }
+    }
+
+    // Picked-up equipment can only receive an extension
+    if (request.status === "Picked Up") {
+
+        if (amendment.requestedFrom !== request.neededFrom) {
+            errors.push("The start date cannot be changed after pickup.");
+        }
+
+        if (amendment.requestedUntil <= request.neededUntil) {
+            errors.push("The extension must be after the original return date.");
+        }
+    }
+
+    // Ensure the requester actually changed a date
+    if (amendment.requestedFrom === request.neededFrom &&
+        amendment.requestedUntil === request.neededUntil) {
+
+        errors.push("Please select a different date.");
+    }
+
+    // Validate the reason for the change
+    if (amendment.reason.trim().length < 10) {
+        errors.push("Please provide a reason of at least 10 characters.");
     }
 
     return errors;

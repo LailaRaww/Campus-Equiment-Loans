@@ -1,23 +1,28 @@
 'use client';
 
 import { useState } from "react";
+
 import type {
     Equipment,
-    LoanRequestDetails
+    LoanRequestDetails,
+    AmendmentDetails
 } from "@/types/loan";
 
 import StatusBadge from "@/components/StatusBadge";
 import RequestReview from "@/components/RequestReview";
 import styles from "@/app/coordinator/page.module.css";
+import AmendmentReview from "@/components/AmendmentReview";
 
 interface CoordinatorDashboardProps {
     requests: LoanRequestDetails[];
     equipment: Equipment[];
+    amendments: AmendmentDetails[];
 }
 
 export default function CoordinatorDashboard({
     requests,
-    equipment
+    equipment, 
+    amendments
 }: CoordinatorDashboardProps) {
 
     const [statusFilter, setStatusFilter] = useState("All");
@@ -75,7 +80,92 @@ export default function CoordinatorDashboard({
                     <h3>{deniedCount}</h3>
                 </div>
 
+                <div className={styles.statCard}>
+                    <p>Pending Date Changes</p>
+                    <h3>{amendments.length}</h3>
+                </div>
+
             </div>
+
+            {/* Display date changes and extension requests */}
+            <section className={styles.amendmentSection}>
+
+                <h3>Pending Date Changes and Extensions</h3>
+
+                {amendments.length === 0 ? (
+
+                    <div className={styles.empty}>
+                        No date changes are awaiting review.
+                    </div>
+
+                ) : (
+
+                    <div className={styles.tableContainer}>
+
+                        <table className={styles.table}>
+
+                            <thead>
+                                <tr>
+                                    <th>Equipment</th>
+                                    <th>Requester</th>
+                                    <th>Current Dates</th>
+                                    <th>Requested Dates</th>
+                                    <th>Reason</th>
+                                    <th>Review</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {amendments.map((amendment) => (
+                                    <tr key={amendment.id}>
+
+                                        <td>
+                                            <strong>
+                                                {amendment.equipmentName}
+                                            </strong>
+                                        </td>
+
+                                        <td>
+                                            {amendment.requestedBy}
+                                        </td>
+
+                                        <td>
+                                            {amendment.neededFrom}
+                                            <br />
+                                            to {amendment.neededUntil}
+                                        </td>
+
+                                        <td>
+                                            {amendment.requestedFrom}
+                                            <br />
+                                            to {amendment.requestedUntil}
+                                        </td>
+
+                                        <td>
+                                            {amendment.reason}
+                                        </td>
+
+                                        <td>
+                                            <AmendmentReview
+                                                amendmentId={amendment.id}
+                                            />
+                                        </td>
+
+                                    </tr>
+                                ))}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                )}
+
+            </section>
+
+            <h3>Equipment Loan Requests</h3>
 
             <div className={styles.filters}>
 
