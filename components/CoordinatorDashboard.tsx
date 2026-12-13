@@ -27,6 +27,29 @@ export default function CoordinatorDashboard({
 
     const [statusFilter, setStatusFilter] = useState("All");
     const [equipmentFilter, setEquipmentFilter] = useState(0);
+    const [sortField, setSortField] = useState("");
+    const [sortAscending, setSortAscending] = useState(true);
+
+    // Change the selected sorting field and direction
+    function handleSort(field: string) {
+
+        if (sortField === field) {
+            setSortAscending(!sortAscending);
+        } else {
+            setSortField(field);
+            setSortAscending(true);
+        }
+    }
+
+    // Display the current sorting direction
+    function sortIndicator(field: string): string {
+
+        if (sortField !== field) {
+            return " ↕";
+        }
+
+        return sortAscending ? " ↑" : " ↓";
+    }
 
     // Filter requests based on the selected options
     const filteredRequests = requests.filter((request) => {
@@ -40,6 +63,37 @@ export default function CoordinatorDashboard({
             request.equipment_id === equipmentFilter;
 
         return matchesStatus && matchesEquipment;
+    });
+
+    // Sort the filtered loan requests
+    const sortedRequests = [...filteredRequests].sort((a, b) => {
+
+        let comparison = 0;
+
+        switch (sortField) {
+
+            case "equipment":
+                comparison = a.equipmentName.localeCompare(b.equipmentName);
+                break;
+
+            case "requester":
+                comparison = a.requestedBy.localeCompare(b.requestedBy);
+                break;
+
+            case "dates":
+                comparison = a.neededFrom.localeCompare(b.neededFrom);
+
+                if (comparison === 0) {
+                    comparison = a.neededUntil.localeCompare(b.neededUntil);
+                }
+                break;
+
+            case "status":
+                comparison = a.status.localeCompare(b.status);
+                break;
+        }
+
+        return sortAscending ? comparison : -comparison;
     });
 
     // Calculate the request totals
@@ -223,6 +277,8 @@ export default function CoordinatorDashboard({
                     onClick={() => {
                         setStatusFilter("All");
                         setEquipmentFilter(0);
+                        setSortField("");
+                        setSortAscending(true);
                     }}
                 >
                     Clear Filters
@@ -235,28 +291,89 @@ export default function CoordinatorDashboard({
                 {" "}{requests.length} requests.
             </p>
 
+            <p className={styles.sortHint}>
+                Click a column heading to change the sorting order.
+            </p>
+            
             {filteredRequests.length === 0 ? (
                 <div className={styles.empty}>
                     No requests match the selected filters.
                 </div>
+                
             ) : (
                 <div className={styles.tableContainer}>
 
-                    <table className={styles.table}>
+                    <table className={`${styles.table} ${styles.loanTable}`}>
 
                         <thead>
                             <tr>
-                                <th>Equipment</th>
-                                <th>Requester</th>
-                                <th>Requested Dates</th>
-                                <th>Status</th>
+                               <th className={sortField === "equipment" ? styles.activeSort : ""}>
+                                    <button
+                                        type="button"
+                                        className={styles.sortButton}
+                                        onClick={() => handleSort("equipment")}
+                                    >
+                                        Equipment
+                                        <span className={`${styles.sortArrow} ${
+                                            sortField === "equipment" ? styles.activeArrow : ""
+                                        }`}>
+                                            {sortIndicator("equipment")}
+                                        </span>
+                                    </button>
+                                </th>
+
+                                <th className={sortField === "requester" ? styles.activeSort : ""}>
+                                    <button
+                                        type="button"
+                                        className={styles.sortButton}
+                                        onClick={() => handleSort("requester")}
+                                    >
+                                        Requester
+                                        <span className={`${styles.sortArrow} ${
+                                            sortField === "requester" ? styles.activeArrow : ""
+                                        }`}>
+                                            {sortIndicator("requester")}
+                                        </span>
+                                    </button>
+                                </th>
+
+                                <th className={sortField === "dates" ? styles.activeSort : ""}>
+                                    <button
+                                        type="button"
+                                        className={styles.sortButton}
+                                        onClick={() => handleSort("dates")}
+                                    >
+                                        Requested Dates
+                                        <span className={`${styles.sortArrow} ${
+                                            sortField === "dates" ? styles.activeArrow : ""
+                                        }`}>
+                                            {sortIndicator("dates")}
+                                        </span>
+                                    </button>
+                                </th>
+
+                                <th className={sortField === "status" ? styles.activeSort : ""}>
+                                    <button
+                                        type="button"
+                                        className={styles.sortButton}
+                                        onClick={() => handleSort("status")}
+                                    >
+                                        Status
+                                        <span className={`${styles.sortArrow} ${
+                                            sortField === "status" ? styles.activeArrow : ""
+                                        }`}>
+                                            {sortIndicator("status")}
+                                        </span>
+                                    </button>
+                                </th>
+
                                 <th>Review</th>
                             </tr>
                         </thead>
 
                         <tbody>
 
-                            {filteredRequests.map((request) => (
+                            {sortedRequests.map((request) => (
                                 <tr key={request.id}>
 
                                     <td>

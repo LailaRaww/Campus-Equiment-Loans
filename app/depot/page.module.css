@@ -209,3 +209,108 @@
     color: #666666;
     cursor: not-allowed;
 }
+
+/* Sortable table headings */
+.sortButton {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    background: none;
+    border: none;
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.sortButton:hover {
+    opacity: 0.8;
+}
+
+.sortButton:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+.sortArrow {
+    font-size: 16px;
+    color: #d8a9b8;
+    flex-shrink: 0;
+}
+
+.activeArrow {
+    color: white;
+}
+
+.activeSort {
+    background-color: #60142b !important;
+}
+
+/* Equipment loan table column widths */
+.loanTable {
+    table-layout: fixed;
+    min-width: 1100px;
+}
+
+.loanTable th:nth-child(1) {
+    width: 23%;
+}
+
+.loanTable th:nth-child(2) {
+    width: 14%;
+}
+
+.loanTable th:nth-child(3) {
+    width: 16%;
+}
+
+.loanTable th:nth-child(4) {
+    width: 11%;
+}
+
+.loanTable th:nth-child(5) {
+    width: 18%;
+}
+
+.loanTable th:nth-child(6) {
+    width: 18%;
+}
+
+.loanTable td {
+    overflow-wrap: anywhere;
+}
+
+.loanTable td:nth-child(3),
+.loanTable td:nth-child(4) {
+    white-space: nowrap;
+}
+
+.loanTable td p {
+    margin: 6px 0 0;
+    line-height: 1.5;
+}
+
+/* Improve table readability */
+.loanTable tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.loanTable tbody tr:hover {
+    background-color: #f8f0f3;
+}
+
+.loanTable tbody td {
+    padding: 16px 15px;
+    line-height: 1.5;
+}
+
+.sortHint {
+    font-size: 13px;
+    color: #666666;
+    margin: 8px 0 12px;
+}
