@@ -444,3 +444,62 @@ export async function denyAmendment(
         await db.close();
     }
 }
+
+// Allows the Coordinator to enable or disable the API
+export async function updateApiSettings(
+    enabled: boolean
+): Promise<ReviewResult> {
+
+    const session = await getServerSession(authOptions);
+
+    // Only Coordinators can change API settings
+    if (!session || session.user.role !== "Coordinator") {
+        return {
+            success: false,
+            errors: ["You are not authorized to perform this action."]
+        };
+    }
+
+    if (typeof enabled !== "boolean") {
+        return {
+            success: false,
+            errors: ["Invalid API setting."]
+        };
+    }
+
+    const db = await getDB();
+
+    try {
+        const result = await db.run(`
+            UPDATE Settings
+            SET apiEnabled = ?
+            WHERE id = 1
+        `, [enabled ? 1 : 0]);
+
+        if (result.changes === 0) {
+            return {
+                success: false,
+                errors: ["API settings were not found."]
+            };
+        }
+
+        revalidatePath("/coordinator");
+
+        return {
+            success: true,
+            errors: []
+        };
+
+    } catch (error) {
+
+        console.error("Error updating API settings:", error);
+
+        return {
+            success: false,
+            errors: ["Unable to update API settings."]
+        };
+
+    } finally {
+        await db.close();
+    }
+}

@@ -182,3 +182,26 @@
 .amendmentSection h3 {
     margin-bottom: 15px;
 }
+
+/* REST API settings */
+.apiSettings {
+    background-color: white;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.apiSettings h3 {
+    margin-top: 0;
+}
+
+.apiEnabled {
+    color: #166534;
+    font-weight: bold;
+}
+
+.apiDisabled {
+    color: #b91c1c;
+    font-weight: bold;
+}

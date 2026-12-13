@@ -4,6 +4,8 @@ import { getDB } from "@/lib/db";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
+import { getSettings } from "@/lib/settings";
+import ApiSettings from "@/components/ApiSettings";
 
 import type {
     Equipment,
@@ -30,6 +32,8 @@ export default async function CoordinatorPage() {
         redirect("/staff");
     }
 
+    // Retrieve the current API settings
+    const settings = await getSettings();
     const db = await getDB();
 
     let amendments: AmendmentDetails[];
@@ -85,6 +89,10 @@ export default async function CoordinatorPage() {
                 Review and manage campus equipment
                 loan requests.
             </p>
+
+            <ApiSettings
+                apiEnabled={settings?.apiEnabled === 1}
+            />
 
             <CoordinatorDashboard
                 requests={requests}
